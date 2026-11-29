@@ -72,32 +72,36 @@ type Product = {
   category: ProductCategory
   description: string
   price: string
+  image?: string
 }
 
 const products: Product[] = [
   {
     id: 1,
-    name: "Paket CCTV 2 Kamera",
+    name: "Kamera Wireless Indoor & Outdoor",
     category: "CCTV & Keamanan",
     description:
-      "Paket pemasangan CCTV untuk rumah, toko, dan ruangan kecil. Solusi pemantauan keamanan yang dapat disesuaikan dengan kebutuhan lokasi.",
+      "Kamera keamanan nirkabel untuk penggunaan dalam dan luar ruangan. Dilengkapi koneksi Wi-Fi, fitur pan & tilt, Full HD 1080P, audio dua arah, dan night vision.",
     price: "Hubungi Kami",
+    image: "/images/kamera-wireless.jpeg",
   },
   {
     id: 2,
-    name: "Paket CCTV 4 Kamera",
+    name: "IP Camera",
     category: "CCTV & Keamanan",
     description:
-      "Solusi sistem keamanan untuk rumah dan tempat usaha dengan empat titik pemantauan. Penempatan kamera disesuaikan dengan area yang ingin diawasi.",
+      "Kamera pengawas berbasis jaringan IP untuk pemantauan digital, akses jarak jauh, dan kebutuhan sistem keamanan rumah maupun bisnis.",
     price: "Hubungi Kami",
+    image: "/images/kamera-ip.jpeg",
   },
   {
     id: 3,
-    name: "Paket CCTV 8 Kamera",
+    name: "CCTV Analog",
     category: "CCTV & Keamanan",
     description:
-      "Paket pemantauan untuk kantor, gudang, dan area bisnis yang lebih luas dengan kebutuhan pengawasan beberapa titik sekaligus.",
+      "Kamera pengawas analog Full HD 1080P dengan dukungan format TVI, AHD, CVI, dan CVBS serta perlindungan outdoor IP66.",
     price: "Hubungi Kami",
+    image: "/images/kamera-analog.jpeg",
   },
   {
     id: 4,
@@ -106,6 +110,7 @@ const products: Product[] = [
     description:
       "Tingkatkan performa komputer dan laptop melalui penambahan kapasitas RAM atau penggunaan SSD agar perangkat lebih responsif.",
     price: "Hubungi Kami",
+    image: "/images/upgrade-ram-ssd.jpeg",
   },
   {
     id: 5,
@@ -114,6 +119,7 @@ const products: Product[] = [
     description:
       "Pemeriksaan dan perbaikan perangkat keras maupun perangkat lunak, instalasi ulang sistem operasi, serta penanganan berbagai kendala komputer dan laptop.",
     price: "Hubungi Kami",
+    image: "/images/komputer-laptop.jpeg",
   },
   {
     id: 6,
@@ -122,6 +128,7 @@ const products: Product[] = [
     description:
       "Layanan pemasangan dan pengaturan jaringan Wi-Fi rumah, termasuk konfigurasi router serta penyesuaian jangkauan sinyal.",
     price: "Hubungi Kami",
+    image: "/images/paket-wifi-rumah.jpeg",
   },
   {
     id: 7,
@@ -130,32 +137,37 @@ const products: Product[] = [
     description:
       "Instalasi dan pengaturan jaringan kantor, router, serta access point untuk mendukung kebutuhan konektivitas dan aktivitas operasional.",
     price: "Hubungi Kami",
+    image: "/images/paket-jaringan-kantor.jpeg",
   },
   {
-    id: 8,
-    name: "Service Handphone",
-    category: "Handphone & Sparepart",
-    description:
-      "Pemeriksaan dan perbaikan berbagai merek handphone, termasuk kendala LCD, baterai, konektor charger, speaker, kamera, dan komponen lainnya.",
-    price: "Hubungi Kami",
-  },
-  {
-    id: 9,
-    name: "Sparepart Handphone",
-    category: "Handphone & Sparepart",
-    description:
-      "Penyediaan berbagai komponen dan suku cadang handphone untuk kebutuhan penggantian maupun perbaikan perangkat.",
-    price: "Hubungi Kami",
-  },
-  {
-    id: 10,
-    name: "Service Printer Epson & Canon",
-    category: "Printer & Perlengkapan",
-    description:
-      "Pemeriksaan, perawatan, dan perbaikan printer Epson maupun Canon untuk menangani gangguan pencetakan dan masalah perangkat.",
-    price: "Hubungi Kami",
-  },
-]
+  id: 8,
+  name: "Service Handphone",
+  category: "Handphone & Sparepart",
+  description:
+    "Pemeriksaan dan perbaikan berbagai merek handphone, termasuk kendala LCD, baterai, konektor charger, speaker, kamera, dan komponen lainnya.",
+  price: "Hubungi Kami",
+  image: "/images/service-handphone.jpeg",
+},
+{
+  id: 9,
+  name: "Sparepart Handphone",
+  category: "Handphone & Sparepart",
+  description:
+    "Penyediaan berbagai komponen dan suku cadang handphone untuk kebutuhan penggantian maupun perbaikan perangkat.",
+  price: "Hubungi Kami",
+  image: "/images/sparepart-handphone.jpeg",
+},
+{
+  id: 10,
+  name: "Service Printer Epson & Canon",
+  category: "Printer & Perlengkapan",
+  description:
+    "Pemeriksaan, perawatan, dan perbaikan printer Epson maupun Canon untuk menangani gangguan pencetakan dan masalah perangkat.",
+  price: "Hubungi Kami",
+  image: "/images/service-printer.jpeg",
+},
+
+]; // Penutup array produk
 
 const values = [
   [
@@ -308,12 +320,41 @@ function Brand({ compact = false }: { compact?: boolean }) {
 
 function App({ page = "home" }: { page?: PageName }) {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const [currentAd, setCurrentAd] = useState(0)
   const [isAdTransitioning, setIsAdTransitioning] = useState(true)
   const [touchStart, setTouchStart] = useState<number | null>(null)
 
   const [productSearch, setProductSearch] = useState("")
   const [productCategory, setProductCategory] = useState<ProductCategory | "Semua">("Semua")
+  useEffect(() => {
+  const serviceCards = document.querySelectorAll(".service-card")
+
+  if (!("IntersectionObserver" in window)) {
+    serviceCards.forEach((card) => {
+      card.classList.add("service-visible")
+    })
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("service-visible")
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    {
+      threshold: 0.15,
+    }
+  )
+
+  serviceCards.forEach((card) => observer.observe(card))
+
+  return () => observer.disconnect()
+}, [])
 
   const closeMenu = () => setMenuOpen(false)
 
@@ -387,14 +428,276 @@ function App({ page = "home" }: { page?: PageName }) {
       }
     }, [isAdTransitioning])
 
+    
+useEffect(() => {
+  const processItems = document.querySelectorAll(
+    ".process-timeline-item"
+  )
+
+  if (!("IntersectionObserver" in window)) {
+    processItems.forEach((item) => {
+      item.classList.add("process-visible")
+    })
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("process-visible")
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    {
+      threshold: 0.15,
+    }
+  )
+
+  processItems.forEach((item) => observer.observe(item))
+
+  return () => observer.disconnect()
+}, [])
+
+useEffect(() => {
+  const valueCards = document.querySelectorAll(".value-card")
+
+  if (!("IntersectionObserver" in window)) {
+    valueCards.forEach((card) => {
+      card.classList.add("value-visible")
+    })
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("value-visible")
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    {
+      threshold: 0.15,
+    }
+  )
+
+  valueCards.forEach((card) => observer.observe(card))
+
+  return () => observer.disconnect()
+}, [])
+
+useEffect(() => {
+  const philosophyCards = document.querySelectorAll(
+    ".philosophy-grid .principle-card"
+  )
+
+  if (!("IntersectionObserver" in window)) {
+    philosophyCards.forEach((card) => {
+      card.classList.add("philosophy-visible")
+    })
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("philosophy-visible")
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    {
+      threshold: 0.15,
+    }
+  )
+
+  philosophyCards.forEach((card) => observer.observe(card))
+
+  return () => observer.disconnect()
+}, [page])
+
+    useEffect(() => {
+      const visionCards = document.querySelectorAll(
+        ".vision-cards .vision-card"
+      )
+
+      if (!("IntersectionObserver" in window)) {
+        visionCards.forEach((card) => {
+          card.classList.add("vision-visible")
+        })
+        return
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("vision-visible")
+              observer.unobserve(entry.target)
+            }
+          })
+        },
+        {
+          threshold: 0.15,
+        }
+      )
+
+      visionCards.forEach((card) => observer.observe(card))
+
+      return () => observer.disconnect()
+    }, [page])
+
+    useEffect(() => {
+  const contactItems = document.querySelectorAll(
+    ".contact-inner > *"
+  )
+
+  if (!("IntersectionObserver" in window)) {
+    contactItems.forEach((item) => {
+      item.classList.add("contact-visible")
+    })
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("contact-visible")
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    {
+      threshold: 0.15,
+    }
+  )
+
+  contactItems.forEach((item) => observer.observe(item))
+
+  return () => observer.disconnect()
+}, [page])
+
+useEffect(() => {
+  const aboutItems = document.querySelectorAll(
+    ".about-grid > *"
+  )
+
+  if (!("IntersectionObserver" in window)) {
+    aboutItems.forEach((item) => {
+      item.classList.add("about-visible")
+    })
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("about-visible")
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    {
+      threshold: 0.15,
+    }
+  )
+
+  aboutItems.forEach((item) => observer.observe(item))
+
+  return () => observer.disconnect()
+}, [page])
+
+useEffect(() => {
+  const productCards = document.querySelectorAll(
+    ".product-grid .product-card"
+  )
+
+  if (!("IntersectionObserver" in window)) {
+    productCards.forEach((card) => {
+      card.classList.add("product-visible")
+    })
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("product-visible")
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    {
+      threshold: 0.15,
+    }
+  )
+
+  productCards.forEach((card) => observer.observe(card))
+
+  return () => observer.disconnect()
+}, [page, productSearch, productCategory])
+
+useEffect(() => {
+  const heroItems = document.querySelectorAll(
+    ".hero-copy, .hero-visual, .scroll-cue"
+  )
+
+  if (!("IntersectionObserver" in window)) {
+    heroItems.forEach((item) => {
+      item.classList.add("hero-visible")
+    })
+    return
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("hero-visible")
+          observer.unobserve(entry.target)
+        }
+      })
+    },
+    {
+      threshold: 0.15,
+    }
+  )
+
+  heroItems.forEach((item) => observer.observe(item))
+
+  return () => observer.disconnect()
+}, [page])
+
+
+    useEffect(() => {
+      const handleScroll = () => {
+        setIsScrolled(window.scrollY > 20)
+      }
+
+      handleScroll()
+
+      window.addEventListener("scroll", handleScroll, { passive: true })
+
+      return () => {
+        window.removeEventListener("scroll", handleScroll)
+      }
+    }, [])
+
   return (
     <div className="site-shell">
-      <header className="site-header">
+      <header className={`site-header${isScrolled ? " is-scrolled" : ""}`}>
         <div className="container nav-wrap">
           <Brand compact />
 
           <button
-            className="menu-button"
+            className={menuOpen ? "menu-button is-active" : "menu-button"}
             type="button"
             aria-expanded={menuOpen}
             aria-label="Buka navigasi"
@@ -450,6 +753,20 @@ function App({ page = "home" }: { page?: PageName }) {
           className={`hero${page === "home" ? "" : " route-hidden"}`}
           id="home"
         >
+          <video
+            className="hero-background-video"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-hidden="true"
+          >
+            <source
+              src="/videos/hero-background.mp4"
+              type="video/mp4"
+            />
+          </video>
           <div className="hero-orb hero-orb-one" />
           <div className="hero-orb hero-orb-two" />
 
@@ -529,68 +846,74 @@ function App({ page = "home" }: { page?: PageName }) {
           </Link>
         </section>
 
-        <section
-          className={`ad-carousel-section${page === "home" ? "" : " route-hidden"}`}
-          aria-label="Penawaran MIR Solution"
+       
+<section
+  className={`ad-carousel-section${page === "home" ? "" : " route-hidden"}`}
+  aria-label="Penawaran MIR Solution"
+>
+  <div
+    className="ad-carousel"
+    onTouchStart={(event) =>
+      setTouchStart(event.touches[0].clientX)
+    }
+    onTouchEnd={(event) =>
+      finishSwipe(event.changedTouches[0].clientX)
+    }
+  >
+    <div
+      className="ad-carousel-track"
+      style={{
+        transform: `translateX(-${currentAd * 100}%)`,
+        transition: isAdTransitioning
+          ? "transform 600ms ease-in-out"
+          : "none",
+      }}
+      onTransitionEnd={handleAdTransitionEnd}
+      aria-live="polite"
+    >
+      {[...promoSlides, promoSlides[0]].map((slide, index) => (
+        <article
+          className="ad-slide"
+          aria-hidden={currentAd !== index}
+          key={
+            index === promoSlides.length
+              ? "first-slide-clone"
+              : slide.image
+          }
         >
-      <div className="container">
-      <div
-      className="ad-carousel"
-      onTouchStart={(event) =>
-        setTouchStart(event.touches[0].clientX)
-      }
-      onTouchEnd={(event) =>
-        finishSwipe(event.changedTouches[0].clientX)
-      }
-      >
-      <div
-        className="ad-carousel-track"
-       style={{
-      transform: `translateX(-${currentAd * 100}%)`,
-      transition: isAdTransitioning ? "transform 600ms ease-in-out" : "none",
-    }}
-        onTransitionEnd={handleAdTransitionEnd}
-        aria-live="polite"
-      >
-       {[...promoSlides, promoSlides[0]].map((slide, index) => (
-    <article
-    className="ad-slide"
-    aria-hidden={currentAd !== index}
-    key={index === promoSlides.length ? "first-slide-clone" : slide.image}
-   >
-    <img
-      className="ad-slide-image"
-      src={slide.image}
-      alt={slide.alt}
-      draggable="false"
-     />
-     </article>
-      ))} 
-      </div>
+          <img
+            className="ad-slide-image"
+            src={slide.image}
+            alt={slide.alt}
+            draggable="false"
+          />
+        </article>
+      ))}
+    </div>
 
-      <button
-        className="ad-carousel-arrow ad-carousel-prev"
-        type="button"
-        aria-label="Iklan sebelumnya"
-        onClick={showPreviousAd}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m15 18-6-6 6-6" />
-        </svg>
-      </button>
+    <button
+      className="ad-carousel-arrow ad-carousel-prev"
+      type="button"
+      aria-label="Iklan sebelumnya"
+      onClick={showPreviousAd}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m15 18-6-6 6-6" />
+      </svg>
+    </button>
 
-      <button
-        className="ad-carousel-arrow ad-carousel-next"
-        type="button"
-        aria-label="Iklan berikutnya"
-        onClick={showNextAd}
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="m9 6 6 6-6 6" />
-        </svg>
-      </button>
+    <button
+      className="ad-carousel-arrow ad-carousel-next"
+      type="button"
+      aria-label="Iklan berikutnya"
+      onClick={showNextAd}
+    >
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="m9 6 6 6-6 6" />
+      </svg>
+    </button>
 
-      <div className="ad-carousel-dots" aria-label="Pilih iklan">
+    <div className="ad-carousel-dots" aria-label="Pilih iklan">
       {promoSlides.map((slide, index) => (
         <button
           className={
@@ -606,13 +929,12 @@ function App({ page = "home" }: { page?: PageName }) {
               : undefined
           }
           onClick={() => {
-            setIsAdTransitioning(true)
-            setCurrentAd(index)
+            setIsAdTransitioning(true);
+            setCurrentAd(index);
           }}
           key={slide.image}
         />
       ))}
-      </div>
     </div>
   </div>
 </section>
@@ -679,53 +1001,148 @@ function App({ page = "home" }: { page?: PageName }) {
   id="about"
 >
   <div className="container about-grid">
-    <div className="about-panel">
-      <div className="about-number">04</div>
-
-      <div>
-        <p>Tahun membangun</p>
-        <h3>keahlian & kepercayaan.</h3>
-      </div>
-
-      <span className="about-line" />
-
-      <p className="about-quote">
-        “Teknologi yang tepat seharusnya membuat hidup lebih mudah.”
-      </p>
-    </div>
 
     <div className="about-copy">
-      <Eyebrow>01 · Tentang MIR</Eyebrow>
+      <div className="about-panel-top">
+        <span className="about-tag">MIR SOLUTION</span>
+        <span className="about-status">
+          <span className="about-status-dot" />
+          Technology Partner
+        </span>
+      </div>
 
-      <h2>Mitra solusi teknologi untuk kebutuhan Anda.</h2>
+      <Eyebrow>MASTERY · INTEGRITY · REVOLUTION</Eyebrow>
+
+      <h2>
+        Membangun Masa Depan
+        <br />
+        dengan <span>Solusi Teknologi.</span>
+      </h2>
 
       <p>
-        MIR SOLUTION adalah perusahaan yang bergerak di bidang
-        layanan teknologi, perbaikan perangkat elektronik, serta
-        penyediaan solusi teknologi untuk kebutuhan rumah tangga
-        maupun bisnis.
+        <strong>MIR SOLUTION</strong> hadir sebagai mitra teknologi
+        yang membantu memenuhi kebutuhan rumah tangga maupun bisnis
+        melalui layanan perbaikan perangkat elektronik dan solusi
+        teknologi yang terpercaya.
       </p>
 
       <p>
-        Dengan pengalaman selama empat tahun, kami berkomitmen
-        memberikan pelayanan profesional melalui keahlian,
-        integritas, dan tanggung jawab. Layanan kami mencakup
-        pemasangan dan perbaikan CCTV, komputer dan laptop,
-        jaringan Wi-Fi, handphone, serta printer.
+        Berbekal pengalaman selama <strong>4 tahun</strong>, kami
+        terus mengembangkan keahlian dan memberikan pelayanan
+        profesional dengan mengutamakan kualitas, integritas,
+        serta tanggung jawab dalam setiap pekerjaan.
       </p>
 
-      <p>
-        Kami percaya bahwa kepercayaan pelanggan dibangun melalui
-        kualitas pekerjaan, pelayanan yang konsisten, dan solusi
-        yang tepat. Karena itu, kami terus beradaptasi dan
-        berkembang untuk memberikan nilai terbaik bagi setiap
-        pelanggan.
-      </p>
+      <div className="about-stats">
+        <div className="about-stat">
+          <strong>04</strong>
+          <span>Tahun Pengalaman</span>
+        </div>
+
+        <div className="about-stat">
+          <strong>5+</strong>
+          <span>Bidang Layanan</span>
+        </div>
+
+        <div className="about-stat">
+          <strong>100%</strong>
+          <span>Komitmen Kualitas</span>
+        </div>
+      </div>
 
       <Link className="text-link" to="/filosofi">
         Kenali prinsip kami <span>↗</span>
       </Link>
     </div>
+
+    <div className="about-values">
+      <div className="about-values-heading">
+        <Eyebrow>IDENTITAS PERUSAHAAN</Eyebrow>
+        <h3>Nilai Utama Kami</h3>
+        <p>
+          Prinsip yang menjadi dasar setiap layanan dan pekerjaan
+          MIR SOLUTION.
+        </p>
+      </div>
+
+      <div className="about-values-grid">
+
+        <div className="about-value-card">
+          <span className="about-value-icon">✦</span>
+          <h4>Mastery</h4>
+          <p>
+            Keahlian dan penguasaan teknologi untuk hasil kerja
+            yang profesional.
+          </p>
+        </div>
+
+        <div className="about-value-card">
+          <span className="about-value-icon">◇</span>
+          <h4>Integrity</h4>
+          <p>
+            Kejujuran, tanggung jawab, dan transparansi dalam
+            setiap pekerjaan.
+          </p>
+        </div>
+
+        <div className="about-value-card">
+          <span className="about-value-icon">↗</span>
+          <h4>Revolution</h4>
+          <p>
+            Inovasi dan adaptasi untuk menghadirkan solusi
+            teknologi yang berkembang.
+          </p>
+        </div>
+
+        <div className="about-value-card">
+          <span className="about-value-icon">✓</span>
+          <h4>Trust</h4>
+          <p>
+            Membangun hubungan jangka panjang melalui pelayanan
+            yang dapat diandalkan.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <div className="about-highlights">
+
+      <div className="about-highlight">
+        <span className="about-highlight-number">01</span>
+        <div>
+          <h3>Layanan Terintegrasi</h3>
+          <p>
+            CCTV, komputer, laptop, jaringan Wi-Fi,
+            handphone, hingga printer.
+          </p>
+        </div>
+      </div>
+
+      <div className="about-highlight">
+        <span className="about-highlight-number">02</span>
+        <div>
+          <h3>Profesional & Terpercaya</h3>
+          <p>
+            Mengutamakan ketelitian, kualitas pekerjaan,
+            dan tanggung jawab.
+          </p>
+        </div>
+      </div>
+
+      <div className="about-highlight">
+        <span className="about-highlight-number">03</span>
+        <div>
+          <h3>Solusi Berkelanjutan</h3>
+          <p>
+            Terus beradaptasi untuk memberikan solusi
+            yang tepat sesuai kebutuhan pelanggan.
+          </p>
+        </div>
+      </div>
+
+    </div>
+
   </div>
 </section>
 
@@ -735,92 +1152,197 @@ function App({ page = "home" }: { page?: PageName }) {
 >
   <div className="container">
     <div className="section-heading split-heading">
-      <div>
-        <Eyebrow>02 · Filosofi Kami</Eyebrow>
-        <h2>
-          Tiga prinsip.
-          <br />
-          Satu identitas.
-        </h2>
+            <div>
+              <Eyebrow>02 · Filosofi MIR</Eyebrow>
+              <h2>
+                Bukan sekadar layanan.
+                <br />
+                Ini cara kami <span>berkarya.</span>
+              </h2>
+            </div>
+
+            <p>
+              Setiap pekerjaan membutuhkan keahlian, kejujuran,
+              dan keberanian untuk terus berkembang. Tiga prinsip
+              inilah yang menjadi pedoman MIR SOLUTION dalam
+              memberikan solusi teknologi kepada setiap pelanggan.
+            </p>
+          </div>
+
+          <div className="philosophy-divider">
+            <span />
+            THE PRINCIPLES BEHIND OUR WORK
+            <span />
+          </div>
+
+          <div className="philosophy-grid">
+            {[
+              {
+                letter: "M",
+                title: "Mastery",
+                subtitle: "Keahlian & Penguasaan",
+                description:
+                  "Kami percaya hasil terbaik lahir dari pengetahuan dan keterampilan yang terus diasah. Karena itu, kami mengutamakan ketelitian, pemahaman teknis, dan standar kerja profesional.",
+                focus:
+                  "Menganalisis masalah, menentukan solusi teknis, dan mengerjakan setiap detail dengan cermat.",
+              },
+              {
+                letter: "I",
+                title: "Integrity",
+                subtitle: "Kejujuran & Tanggung Jawab",
+                description:
+                  "Bagi kami, kualitas layanan tidak hanya dinilai dari hasil akhir, tetapi juga dari prosesnya. Kami menjunjung komunikasi yang terbuka, kejujuran, dan tanggung jawab.",
+                focus:
+                  "Memberikan informasi yang jelas, menjaga kepercayaan, dan bertanggung jawab atas pekerjaan.",
+              },
+              {
+                letter: "R",
+                title: "Revolution",
+                subtitle: "Inovasi & Perkembangan",
+                description:
+                  "Teknologi dan kebutuhan pelanggan terus berubah. Kami menjadikan perubahan sebagai peluang untuk belajar, beradaptasi, dan menghadirkan pendekatan yang lebih baik.",
+                focus:
+                  "Mengikuti perkembangan teknologi dan menyesuaikan solusi dengan kebutuhan pelanggan.",
+              },
+            ].map((item, index) => (
+
+              <article className="principle-card" key={item.letter}>
+                <div className="principle-main">
+                  
+      <div className={`principle-symbol principle-symbol-${item.letter.toLowerCase()}`}>
+        <img
+          className="principle-image"
+          src={
+            item.letter === "M"
+              ? "/images/Filosofi-Mastery.png"
+              : item.letter === "I"
+                ? "/images/Filosofi-Integrity.png"
+                : "/images/Filosofi-Revolution.png"
+          }
+          alt={`${item.title} - Filosofi MIR`}
+          loading="lazy"
+        />
       </div>
 
-      <p>
-        Mastery, Integrity, dan Revolution merupakan landasan
-        yang membentuk karakter, kualitas pelayanan, serta arah
-        perkembangan MIR SOLUTION.
-      </p>
+            <div className="principle-content">
+              <div className="principle-card-index">
+                <span>0{index + 1}</span>
+                <span>MIR PRINCIPLE</span>
+              </div>
+
+              <h3>{item.title}</h3>
+              <p className="principle-subtitle">{item.subtitle}</p>
+              <p className="principle-description">{item.description}</p>
+            </div>
+          </div>
+
+          <div className="principle-focus">
+  <div className={`principle-focus-icon principle-focus-icon-${item.letter.toLowerCase()}`}>
+    {item.letter === "M" && (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="17" />
+        <circle cx="24" cy="24" r="10" />
+        <circle cx="24" cy="24" r="3" />
+        <path d="M24 2v7M24 39v7M2 24h7M39 24h7" />
+      </svg>
+    )}
+
+    {item.letter === "I" && (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M10 25l9 9L38 14" />
+        <path d="M24 3a21 21 0 1 0 21 21" />
+      </svg>
+    )}
+
+    {item.letter === "R" && (
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3l5.5 13.5L43 22l-13.5 5.5L24 41l-5.5-13.5L5 22l13.5-5.5L24 3z" />
+        <path d="M39 3v8M35 7h8" />
+      </svg>
+    )}
+  </div>
+
+        <div>
+          <strong>Fokus Utama</strong>
+          <p>{item.focus}</p>
+        </div>
+                </div>
+              </article>
+            ))}
+          </div>
+
+        <div className="philosophy-signature">
+          <span>MIR SOLUTION</span>
+          <p>Built on Trust. Driven by Growth.</p>
+        </div>
+      </div>
+    </section>
+ 
+<section
+  className={`section vision${
+    page === "home" || page === "vision" ? "" : " route-hidden"
+  }`}
+  id="vision"
+>
+  <div className="container">
+
+    <div className="vision-heading">
+      <span>03 · VISI & MISI</span>
+      <h2>Visi & Misi</h2>
+      <p>Landasan kami dalam melayani Anda</p>
     </div>
 
-    <div className="philosophy-grid">
-      {[
-        [
-          "M",
-          "Mastery",
-          "Keahlian",
-          "Kami mengutamakan penguasaan teknologi, keterampilan teknis, dan pengalaman kerja untuk memberikan hasil pemasangan, perbaikan, serta pelayanan yang profesional dan berkualitas.",
-        ],
-        [
-          "I",
-          "Integrity",
-          "Integritas",
-          "Kami menjunjung tinggi kejujuran, tanggung jawab, transparansi, dan komitmen dalam setiap pekerjaan. Kepercayaan pelanggan adalah aset yang selalu kami jaga.",
-        ],
-        [
-          "R",
-          "Revolution",
-          "Transformasi",
-          "Kami terus berinovasi, mengikuti perkembangan teknologi, dan beradaptasi terhadap kebutuhan pelanggan untuk menghadirkan solusi yang relevan dan pertumbuhan berkelanjutan.",
-        ],
-      ].map(([letter, title, subtitle, description], index) => (
-        <article className="principle-card" key={letter}>
-          <span className="card-index">0{index + 1}</span>
-          <div className="principle-letter">{letter}</div>
-          <p className="principle-subtitle">{subtitle}</p>
-          <h3>{title}</h3>
-          <p>{description}</p>
-        </article>
-      ))}
+    <div className="vision-cards">
+
+      <article className="vision-card vision-card-main">
+        <div className="vision-card-icon vision-icon-blue">
+          <span>🎯</span>
+        </div>
+
+        <div className="vision-card-title">
+          <h3>Visi</h3>
+          <span>Our Vision</span>
+        </div>
+
+        <p className="vision-description">
+          Menjadi perusahaan profesional dan berdaya saing
+          yang memberikan nilai nyata bagi pelanggan, mitra,
+          dan lingkungan bisnis.
+        </p>
+
+        <div className="vision-card-bottom">
+          <span>VISI KAMI</span>
+          <strong>
+            Built on Trust.
+            <br />
+            Driven by Growth.
+          </strong>
+        </div>
+      </article>
+
+      <article className="vision-card mission-card">
+        <div className="vision-card-icon vision-icon-red">
+          <span>🚀</span>
+        </div>
+
+        <div className="vision-card-title">
+          <h3>Misi</h3>
+          <span>Our Mission</span>
+        </div>
+
+        <div className="vision-mission-list">
+          {missions.map((mission, index) => (
+            <div className="vision-mission-item" key={mission}>
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <p>{mission}</p>
+            </div>
+          ))}
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
-
-        <section
-          className={`section vision${page === "home" || page === "vision" ? "" : " route-hidden"}`}
-          id="vision"
-        >
-          <div className="vision-glow" />
-
-          <div className="container vision-grid">
-            <div className="vision-copy">
-              <Eyebrow light>03 · Visi & Misi</Eyebrow>
-
-              <h2>Mitra terpercaya untuk pertumbuhan berkelanjutan.</h2>
-
-              <p>
-                Menjadi perusahaan profesional dan berdaya saing yang memberikan
-                nilai nyata bagi pelanggan, mitra, dan lingkungan bisnis.
-              </p>
-
-              <div className="vision-statement">
-                <span>Visi kami</span>
-                <blockquote>
-                  “Built on Trust.
-                  <br />
-                  Driven by Growth.”
-                </blockquote>
-              </div>
-            </div>
-
-            <div className="mission-list">
-              {missions.map((mission, index) => (
-                <div className="mission-item" key={mission}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p>{mission}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         <section
           className={`section services${page === "home" || page === "services" ? "" : " route-hidden"}`}
@@ -850,8 +1372,18 @@ function App({ page = "home" }: { page?: PageName }) {
                     {String(index + 1).padStart(2, "0")}
                   </span>
 
-                  <div className="service-icon">
-                    <Icon name={service.icon} />
+                  <div className="service-image">
+                    <img
+                      src={[
+                        "/images/layanan-cctv.jpeg",
+                        "/images/perbaikan-cctv.jpeg",
+                        "/images/komputer-laptop%20(2).jpeg",
+                        "/images/wifi-jaringan.jpeg",
+                        "/images/handphone-sparepart.jpeg",
+                        "/images/perbaikan-printer.jpeg",
+                      ][index]}
+                      alt={service.title}
+                    />
                   </div>
 
                   <h3>{service.title}</h3>
@@ -933,9 +1465,19 @@ function App({ page = "home" }: { page?: PageName }) {
 
                   return matchesSearch && matchesCategory
                 })
-                .map((product) => (
-                  <article className="product-card" key={product.id}>
-                    <span className="product-category">
+                
+        .map((product) => (
+          <article className="product-card" key={product.id}>
+            {product.image && (
+              <img
+                className="product-image"
+                src={product.image}
+                alt={product.name}
+                loading="lazy"
+              />
+            )}
+    <span className="product-category">
+
                       {product.category}
                     </span>
 
@@ -973,54 +1515,197 @@ function App({ page = "home" }: { page?: PageName }) {
           </div>
         </section>
 
-        <section
-          className={`section values${page === "home" || page === "philosophy" ? "" : " route-hidden"}`}
-          id="values"
-        >
-          <div className="container values-wrap">
-            <div className="values-title">
-              <Eyebrow>04 · Nilai Perusahaan</Eyebrow>
-              <h2>Standar yang selalu kami pegang.</h2>
-            </div>
-            <div className="values-list">
-              {values.map(([title, description], index) => (
-                <article key={title}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
+<section
+  className={`section values${page === "home" || page === "philosophy" ? "" : " route-hidden"}`}
+  id="values"
+>
+  <div className="container values-wrap">
 
-        <section
-          className={`section process${page === "home" || page === "process" ? "" : " route-hidden"}`}
-          id="process"
-        >
-          <div className="container">
-            <div className="section-heading center-heading">
-              <Eyebrow>Cara Kami Bekerja</Eyebrow>
-              <h2>Jelas dari awal hingga selesai.</h2>
-              <p>
-                Proses terstruktur dan transparan agar setiap pekerjaan berjalan
-                tepat sasaran.
-              </p>
-            </div>
-            <div className="process-grid">
-              {processes.map(([title, description], index) => (
-                <article className="process-card" key={title}>
-                  <div className="process-step">
-                    {String(index + 1).padStart(2, "0")}
-                  </div>
-                  <div className="process-connector" />
-                  <h3>{title}</h3>
-                  <p>{description}</p>
-                </article>
-              ))}
-            </div>
+    <div className="values-intro">
+      <Eyebrow>04 · Nilai Perusahaan</Eyebrow>
+
+      <h2>
+        Standar yang
+        <br />
+        selalu kami
+        <span> pegang.</span>
+      </h2>
+
+      <p className="values-lead">
+        Nilai-nilai ini menjadi fondasi dalam setiap
+        langkah kami, untuk memberikan solusi terbaik
+        bagi pelanggan dan mitra bisnis.
+      </p>
+
+      <div className="values-commitment">
+        <div className="values-commitment-icon">
+          <svg viewBox="0 0 48 48" aria-hidden="true">
+            <path d="M24 3 40 9v12c0 11-7 19-16 24C15 40 8 32 8 21V9L24 3Z" />
+            <path d="m16 24 6 6 11-13" />
+          </svg>
+        </div>
+
+        <div className="values-commitment-text">
+          <strong>Komitmen untuk</strong>
+          <span>Kualitas Terbaik</span>
+          <small>Bersama MIR SOLUTION</small>
+        </div>
+      </div>
+    </div>
+
+    <div className="values-list">
+      {values.map(([title, description], index) => (
+        <article className="value-card" key={title}>
+
+          <div className="value-icon">
+            {index === 0 && (
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M24 3 40 9v12c0 11-7 19-16 24C15 40 8 32 8 21V9L24 3Z" />
+                <path d="m16 24 6 6 11-13" />
+              </svg>
+            )}
+
+            {index === 1 && (
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <circle cx="24" cy="17" r="11" />
+                <path d="m17 27-3 17 10-6 10 6-3-17" />
+                <path d="m20 17 3 3 6-7" />
+              </svg>
+            )}
+
+            {index === 2 && (
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M4 17 14 8l10 6 10-6 10 9-20 24L4 17Z" />
+                <path d="m14 8 10 30M34 8 24 38" />
+                <path d="m4 17 40 0" />
+              </svg>
+            )}
+
+            {index === 3 && (
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M24 4v6M24 38v6M4 24h6M38 24h6" />
+                <path d="m24 12 3.5 8.5L36 24l-8.5 3.5L24 36l-3.5-8.5L12 24l8.5-3.5L24 12Z" />
+                <path d="m38 5 1.5 4.5L44 11l-4.5 1.5L38 17l-1.5-4.5L32 11l4.5-1.5L38 5Z" />
+              </svg>
+            )}
+
+            {index === 4 && (
+              <svg viewBox="0 0 48 48" aria-hidden="true">
+                <path d="M6 40h36" />
+                <path d="M10 34V25h7v9M22 34V17h7v17M34 34V9h7v25" />
+                <path d="m9 18 11-8 9 4L41 3" />
+                <path d="M33 3h8v8" />
+              </svg>
+            )}
           </div>
-        </section>
+
+          <div className="value-card-title">
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <h3>{title}</h3>
+          </div>
+
+          <div className="value-card-description">
+            <p>{description}</p>
+          </div>
+
+          <div className="value-card-arrow">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14M13 5l7 7-7 7" />
+            </svg>
+          </div>
+
+        </article>
+      ))}
+    </div>
+
+  </div>
+</section>
+
+       
+      <section
+        className={`section process${page === "home" || page === "process" ? "" : " route-hidden"}`}
+        id="process"
+      >
+    <div className="container">
+      <div className="section-heading center-heading">
+      <Eyebrow>Cara Kami Bekerja</Eyebrow>
+      <h2>Jelas dari awal hingga selesai.</h2>
+      <p>
+        Proses terstruktur dan transparan agar setiap pekerjaan berjalan
+        tepat sasaran.
+      </p>
+    </div>
+
+
+    <div className="process-timeline">
+      <svg
+        className="process-wave"
+        viewBox="0 0 1200 240"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          className="process-wave-glow"
+          d="M0 120 C100 120 100 35 200 35 S300 205 400 205 S500 35 600 35 S700 205 800 205 S900 35 1000 35 S1100 120 1200 120"
+        />
+        <path
+          className="process-wave-line"
+          d="M0 120 C100 120 100 35 200 35 S300 205 400 205 S500 35 600 35 S700 205 800 205 S900 35 1000 35 S1100 120 1200 120"
+        />
+      </svg>
+
+<div className="process-timeline-grid">
+  {processes.map(([title, description], index) => (
+    <article
+      className={`process-timeline-item process-position-${index + 1}`}
+      key={title}
+    >
+      <div className="process-info">
+        <span className="process-number">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h3>{title}</h3>
+        <div className="process-info-line" />
+        <p>{description}</p>
+      </div>
+
+
+<div className="process-node">
+              <div className="process-node-inner">
+                {index === 0 && (
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M8 10h32v23H23l-10 7v-7H8z" />
+                    <path d="M15 18h18M15 25h12" />
+                  </svg>
+                )}
+
+{index === 1 && (
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <rect x="11" y="9" width="26" height="33" rx="3" />
+                    <path d="M18 9V6h12v3M17 19h14M17 26h14M17 33h9" />
+                  </svg>
+                )}
+
+{index === 2 && (
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <path d="M29 8a11 11 0 0 0-13 14L7 31l10 10 9-9a11 11 0 0 0 14-13l-7 7-9-9z" />
+                  </svg>
+                )}
+
+{index === 3 && (
+                  <svg viewBox="0 0 48 48" aria-hidden="true">
+                    <circle cx="24" cy="24" r="18" />
+                    <path d="m15 24 6 6 13-14" />
+                  </svg>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
 
         <section
           className={`contact${page === "home" || page === "contact" ? "" : " route-hidden"}`}
@@ -1274,7 +1959,7 @@ function App({ page = "home" }: { page?: PageName }) {
 </footer>
 
 {/* FLOATING SOCIAL MEDIA BUTTONS */}
-<div className="floating-socials">
+<div className={`floating-socials${menuOpen ? " menu-hidden" : ""}`}>
   <a
     href="https://www.instagram.com/mirsolution_/"
     target="_blank"
@@ -1320,7 +2005,7 @@ function App({ page = "home" }: { page?: PageName }) {
       {/* FLOATING WHATSAPP BUTTON */}
       <a
         href="https://wa.me/6281275298975?text=Halo%20MIR%20SOLUTION%2C%20saya%20ingin%20bertanya%20tentang%20layanan."
-        className="floating-whatsapp"
+        className={`floating-whatsapp${menuOpen ? " menu-hidden" : ""}`}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Hubungi MIR SOLUTION melalui WhatsApp"

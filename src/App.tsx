@@ -582,42 +582,7 @@ function App({ page = "home" }: { page?: PageName }) {
             </div>
           </div>
         </section>
-
-        <section
-          className={`section vision${
-            page === "home" || page === "vision" ? "" : " route-hidden"
-          }`}
-          id="vision"
-        >
-          <div className="vision-glow" />
-          <div className="container vision-grid">
-            <div className="vision-copy">
-              <Eyebrow light>03 · Visi & Misi</Eyebrow>
-              <h2>Mitra terpercaya untuk pertumbuhan berkelanjutan.</h2>
-              <p>
-                Menjadi perusahaan profesional dan berdaya saing yang memberikan
-                nilai nyata bagi pelanggan, mitra, dan lingkungan bisnis.
-              </p>
-              <div className="vision-statement">
-                <span>Visi kami</span>
-                <blockquote>
-                  “Built on Trust.
-                  <br />
-                  Driven by Growth.”
-                </blockquote>
-              </div>
-            </div>
-            <div className="mission-list">
-              {missions.map((mission, index) => (
-                <div className="mission-item" key={mission}>
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  <p>{mission}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
+     
         <section
           className={`section services${
             page === "home" || page === "services" ? "" : " route-hidden"
@@ -645,9 +610,9 @@ function App({ page = "home" }: { page?: PageName }) {
                   <span className="service-number">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="service-icon">
-                    <Icon name={service.icon} />
-                  </div>
+                 <div className="service-icon">
+                  <Icon name={service.icon} />
+                </div>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
                   <Link
