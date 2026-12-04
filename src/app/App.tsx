@@ -327,6 +327,111 @@ function App({ page = "home" }: { page?: PageName }) {
 
   const [productSearch, setProductSearch] = useState("")
   const [productCategory, setProductCategory] = useState<ProductCategory | "Semua">("Semua")
+
+  useEffect(() => {
+    const seoData: Record<
+      PageName,
+      { title: string; description: string; path: string }
+    > = {
+      home: {
+        title: "MIR Solution | Solusi Teknologi Profesional",
+        description:
+          "MIR Solution menyediakan layanan CCTV, komputer, laptop, jaringan Wi-Fi, perbaikan handphone, dan printer untuk rumah maupun bisnis.",
+        path: "/",
+      },
+      about: {
+        title: "Tentang Kami | MIR Solution",
+        description:
+          "Kenali MIR Solution, mitra teknologi yang menghadirkan layanan profesional dengan mengutamakan kualitas, integritas, dan kepercayaan.",
+        path: "/tentang",
+      },
+      philosophy: {
+        title: "Filosofi MIR | Mastery, Integrity, Revolution",
+        description:
+          "Kenali filosofi Mastery, Integrity, dan Revolution sebagai landasan MIR Solution dalam memberikan solusi teknologi.",
+        path: "/filosofi",
+      },
+      vision: {
+        title: "Visi dan Misi | MIR Solution",
+        description:
+          "Pelajari visi dan misi MIR Solution dalam menghadirkan layanan teknologi profesional dan membangun kepercayaan pelanggan.",
+        path: "/visi-misi",
+      },
+      services: {
+        title: "Layanan Teknologi | MIR Solution",
+        description:
+          "Temukan layanan pemasangan dan perbaikan CCTV, komputer, laptop, jaringan Wi-Fi, handphone, dan printer dari MIR Solution.",
+        path: "/layanan",
+      },
+      products: {
+        title: "Produk Teknologi | MIR Solution",
+        description:
+          "Lihat pilihan produk CCTV, kamera keamanan, komputer, laptop, perangkat jaringan, handphone, dan perlengkapan teknologi dari MIR Solution.",
+        path: "/produk",
+      },
+      process: {
+        title: "Cara Kami Bekerja | MIR Solution",
+        description:
+          "Pelajari proses pelayanan MIR Solution mulai dari konsultasi, perencanaan, implementasi, hingga evaluasi pekerjaan.",
+        path: "/proses",
+      },
+      contact: {
+        title: "Hubungi Kami | MIR Solution",
+        description:
+          "Hubungi MIR Solution untuk konsultasi pemasangan dan perbaikan CCTV, komputer, jaringan, handphone, serta kebutuhan teknologi lainnya.",
+        path: "/kontak",
+      },
+      "not-found": {
+        title: "Halaman Tidak Ditemukan | MIR Solution",
+        description: "Halaman yang Anda cari tidak ditemukan.",
+        path: "/",
+      },
+    }
+
+    const currentSEO = seoData[page]
+
+    document.title = currentSEO.title
+
+    let descriptionTag = document.querySelector(
+      'meta[name="description"]'
+    ) as HTMLMetaElement | null
+
+    if (!descriptionTag) {
+      descriptionTag = document.createElement("meta")
+      descriptionTag.name = "description"
+      document.head.appendChild(descriptionTag)
+    }
+
+    descriptionTag.content = currentSEO.description
+
+    let canonicalTag = document.querySelector(
+      'link[rel="canonical"]'
+    ) as HTMLLinkElement | null
+
+    if (!canonicalTag) {
+      canonicalTag = document.createElement("link")
+      canonicalTag.rel = "canonical"
+      document.head.appendChild(canonicalTag)
+    }
+
+    canonicalTag.href = `https://mir-solution-website.vercel.app${currentSEO.path}`
+
+    let robotsTag = document.querySelector(
+      'meta[name="robots"]'
+    ) as HTMLMetaElement | null
+
+    if (page === "not-found") {
+      if (!robotsTag) {
+        robotsTag = document.createElement("meta")
+        robotsTag.name = "robots"
+        document.head.appendChild(robotsTag)
+      }
+      robotsTag.content = "noindex, nofollow"
+    } else if (robotsTag) {
+      robotsTag.content = "index, follow"
+    }
+  }, [page])
+
   useEffect(() => {
   const serviceCards = document.querySelectorAll(".service-card")
 

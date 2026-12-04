@@ -2835,23 +2835,39 @@
 }
 
 @media (max-width: 600px) {
-  .ad-carousel {
-    border-radius: 14px;
-  }
-
-  .ad-slide-image {
+    .ad-carousel {
     width: 100%;
     height: auto !important;
+    min-height: 0 !important;
+    aspect-ratio: auto !important;
+    border-radius: 10px;
   }
 
-  .ad-carousel-arrow {
-    top: 50%;
+  .ad-carousel-track {
+    height: 100% !important;
   }
 
-  .ad-carousel-dots {
-    bottom: 8px;
+    .ad-slide {
+    height: auto !important;
+    min-height: 0 !important;
   }
-}
+
+    .ad-slide-image {
+    display: block;
+    width: 100%;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: center;
+  }
+
+    .ad-carousel-arrow {
+      top: 50%;
+    }
+
+    .ad-carousel-dots {
+      bottom: 8px;
+    }
+  }
 
 /* FLOATING SOCIAL MEDIA BUTTONS */
 .floating-socials {
