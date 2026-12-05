@@ -1,5 +1,6 @@
+
 {
-  "description": "A web application for exploring and using the tools and content available on the site.",
+  "title": "",
   "robots": {
     "index": true
   },
